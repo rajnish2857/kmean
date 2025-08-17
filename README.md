@@ -1,32 +1,28 @@
-# Support Vector Machine (SVM) Classification
+# K-Means Clustering on Mall Customers Dataset
 
-This Jupyter Notebook (`svm.ipynb`) demonstrates SVM classification using the Breast Cancer dataset and synthetic data, including model training, hyperparameter tuning, cross-validation, and decision boundary visualization.
+This Jupyter Notebook (`kmean.ipynb`) demonstrates customer segmentation using K-Means clustering on the Mall Customers dataset. It covers preprocessing, dimensionality reduction, optimal cluster selection, clustering, evaluation, and visualization.
 
 ## Contents
 
-- **Data Loading:**  
-  Loads the Breast Cancer dataset from scikit-learn.
+- **Data Loading & Preprocessing:**  
+  Loads `Mall_Customers.csv`, encodes categorical features (Gender), and selects relevant columns.
 
-- **Preprocessing:**  
-  Standardizes features using `StandardScaler`.
+- **Feature Scaling & Dimensionality Reduction:**  
+  Standardizes features and applies PCA to reduce data to 2 dimensions for visualization.
 
-- **Model Training & Evaluation:**  
-  - Splits data into training and test sets.
-  - Trains SVM with linear and RBF kernels.
-  - Prints accuracy scores for both kernels.
+- **Optimal Cluster Selection:**  
+  Uses the Elbow Method to determine the best number of clusters by plotting inertia for K=1 to 10.
 
-- **Decision Boundary Visualization:**  
-  - Generates a synthetic 2D dataset.
-  - Trains an RBF SVM on the synthetic data.
-  - Plots the decision boundary using matplotlib.
+- **K-Means Clustering:**  
+  - Fits K-Means with the chosen number of clusters (e.g., K=5).
+  - Assigns cluster labels to each customer.
 
-- **Hyperparameter Tuning:**  
-  - Uses `GridSearchCV` to find the best `C` and `gamma` for RBF SVM.
-  - Prints best parameters and cross-validation score.
+- **Evaluation:**  
+  Calculates the Silhouette Score to assess clustering quality.
 
-- **Cross-Validation:**  
-  - Evaluates RBF SVM using 5-fold cross-validation on the full dataset.
-  - Prints individual fold scores and mean score.
+- **Visualization:**  
+  - Plots clusters using Annual Income and Spending Score.
+  - Highlights cluster centroids.
 
 ## Requirements
 
@@ -35,21 +31,21 @@ This Jupyter Notebook (`svm.ipynb`) demonstrates SVM classification using the Br
 - pandas
 - numpy
 - matplotlib
-- seaborn
 - scikit-learn
 
 Install dependencies:
 ```sh
-pip install pandas numpy matplotlib seaborn scikit-learn
+pip install pandas numpy matplotlib scikit-learn
 ```
 
 ## Usage
 
-1. Open `svm.ipynb` in Jupyter Notebook or VS Code.
-2. Run each cell step by step to load data, train models, tune hyperparameters, and visualize results.
+1. Place `Mall_Customers.csv` in the project directory.
+2. Open `kmean.ipynb` in Jupyter Notebook or VS Code.
+3. Run each cell step by step to preprocess data, perform clustering, and visualize results.
 
 ## Notes
 
-- The notebook demonstrates both real and synthetic data usage for SVM.
-- Decision boundary plots are shown for 2D synthetic data.
-- Hyperparameter tuning and cross-validation help
+- PCA is used for 2D visualization; clustering is performed on the reduced data.
+- The Elbow Method and Silhouette Score help select and evaluate the optimal number of clusters.
+- Cluster visualization helps interpret customer segments for business
